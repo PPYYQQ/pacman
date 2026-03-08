@@ -1,0 +1,192 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000; /* 将背景改为黑色以匹配动画风格 */
+    color: #333;
+}
+
+#navbar {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+}
+
+#navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-start;
+}
+
+#navbar ul li {
+    margin-right: 20px;
+}
+
+#navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001; /* 提高z-index确保在加载动画之上 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #f0ebeb;
+    width: 80%;
+    max-width: 700px;
+    border-radius: 10px;
+}
+
+.modal-content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+#know-rules {
+    display: block;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#know-rules:hover {
+    background-color: #479b4b;
+    transform: scale(1.05);
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-container1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    flex-direction: column;
+}
+
+.match-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #639ccd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    display: none;
+    transition: background-color 0.3s, transform 0.2s;
+    text-align: center;
+    margin-top: 200px;
+}
+
+.match-button:hover {
+    background-color: #1976D2;
+    transform: scale(1.05);
+}
+
+.match-success {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #ffffff00;
+    color: rgb(255, 202, 77);
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 48px;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    font-weight: bold;           /* 这是之前加的粗体 */
+    font-style: italic;          /* 【新增】设置文字为斜体 */
+    /* 【新增】为文字添加阴影 */
+    /* 参数解释: x偏移 y偏移 模糊半径 阴影颜色 */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6); 
+}
+
+#game-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#scoreboard {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+#game-container h1 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+
+/* --- 新的圆形加载动画样式 --- */
+#loading-spinner-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+    text-align: center;
+}
+
+.spinner {
+    border: 8px solid rgba(255, 255, 255, 0.2); /* 浅色圆环 */
+    border-top: 8px solid #FFF; /* 白色旋转部分 */
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1.5s linear infinite;
+    margin: 0 auto 20px auto; /* 居中并与文字留出间距 */
+}
+
+.loading-text {
+    color: white;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- 删除了所有与 #deadline SVG 相关的旧样式和动画 --- */

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>双人吃豆游戏</title>
+  <link rel="stylesheet" href="match.css">
+</head>
+
+<body>
+  <!-- 规则弹窗 -->
+<div id="rules-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="close-rules">&times;</span>
+        <h2>游戏规则</h2>
+        <p style="text-align: left; font-size: 16px; margin-bottom: 15px;">玩家您好！在游戏开始前，请您先熟悉一下游戏规则：</p>
+        <ul>
+            <li><strong>游戏任务：</strong>您和队友将分别在<strong style="color: red;">【两个独立】</strong>的地图上进行游戏。您的地图位于画面<strong style="color: red;">【上方】</strong>，队友的地图位于画面<strong style="color: red;">【下方】</strong>。</li>
+            <li><strong>获胜条件：</strong>您需吃掉【您的地图】上的所有豆子，队友需吃掉【他/她的地图】上的所有豆子。当<strong style="color: red;">【双方】</strong>地图上的豆子都被吃掉后，该轮游戏结束。</li>
+            <li><strong>操作方式：</strong>您操控黄色吃豆人，通过键盘“↑”“↓”“←”“→”键控制。注意：按键一次仅<strong style="color: red;">移动一格</strong>，不能长按连续移动。</li>
+            <li><strong>传送门：</strong>地图两侧的开口是传送门，从一侧进入可从另一侧穿出。</li>
+            <li><strong>若您先完成任务：</strong>屏幕将出现【等待队友】和【继续吃豆】选项。<br>
+                - 选择<strong>【等待队友】</strong>：原地等待搭档完成。<br>
+                - 选择<strong>【继续吃豆】</strong>：传送到搭档地图，<strong style="color: red;">协助队友</strong>同时吃豆。<br>
+                <em>（您决策时，队友界面会被暂停）</em>
+            </li>
+            <li><strong>若队友先完成任务：</strong>队友也将面临相同选择。若队友选择【继续吃豆】，将传送到您的地图协助您。<em>（队友决策时，您的界面会被暂停）</em></li>
+            <li><strong>分数与奖励：</strong>游戏没有时间限制，但是团队合作完成每轮游戏的速度越快，你们获得的<strong style="color: red;">【团队收益】</strong>就越高。</li>
+            <li>游戏将随机进行 9 ~ 12 轮，您的总团队收益取决于团队的总团队收益。</li>
+        </ul>
+        <div class="button-container">
+            <button id="know-rules" style="display: none;">我已了解</button>
+        </div>
+    </div>
+</div>
+
+
+
+  <!-- 匹配成功提示框 -->
+  <div id="match-success" class="match-success" style="display: none;">
+    您已匹配成功！
+  </div>
+
+  <!-- 导航栏 -->
+  <nav id="navbar">
+    <ul>
+      <li><a href="#" id="rules-link">规则</a></li>
+    </ul>
+  </nav>
+
+  <!-- 匹配队友界面 - 加载动画 -->
+  <div id="loading-spinner-container" style="display: none;">
+    <div class="spinner"></div>
+    <p class="loading-text">正在匹配队友...</p>
+  </div>
+
+
+  <!-- 匹配队友提示栏 -->
+  <div id="match-success" class="match-success" style="display: none;">
+    您已匹配到队友！
+  </div>
+
+
+
+  <!-- 游戏界面 -->
+  <div id="game-container" style="display: none;">
+    <h1>双人吃豆游戏</h1>
+
+
+    <!-- 匹配队友-->
+    <div class="button-container1">
+      <button id="matchButton" class="match-button">开始匹配队友</button>
+    </div>
+
+
+
+    <!-- 帮助按钮 -->
+    <button id="help-button" class="help-button" style="display:none;">帮助伙伴</button>
+
+
+  </div>
+  <script>
+    // 页面加载时检查用户信息是否存在
+    document.addEventListener('DOMContentLoaded', function () {
+      const userInfoString = localStorage.getItem('participantInfo');
+      if (!userInfoString) {
+        alert('未找到被试信息，将被重定向回信息填写页面。');
+        // 使用 replace 防止用户通过后退按钮回到此页面
+        window.location.replace('index.html');
+        return; // 阻止后续脚本执行
+      }
+      try {
+        // 尝试解析以确保数据有效
+        const userInfo = JSON.parse(userInfoString);
+        console.log('Match page loaded. User info found:', userInfo.participant_id);
+        // 在这里可以根据需要显示一些用户信息或进行其他初始化
+      } catch (e) {
+        alert('被试信息格式错误，将被重定向回信息填写页面。');
+        localStorage.removeItem('participantInfo'); // 清除错误数据
+        window.location.replace('index.html');
+        return;
+      }
+
+      // 这里可以继续执行 match.html 页面的其他初始化逻辑
+      // 比如显示规则弹窗、启动匹配动画等
+
+      // 示例：模拟匹配成功后跳转 (你需要用你的实际逻辑替换)
+      // 确保这个跳转逻辑在你的 match.js 或其他地方被正确触发
+      // 例如，在 match.js 的某个回调或成功事件中执行：
+      // setTimeout(() => {
+      //     console.log("模拟匹配成功，跳转到 game.html");
+      //     window.location.href = 'game.html';
+      // }, 5000); // 假设匹配需要5秒
+
+    });
+  </script>
+  <script src="jQUERY.js"></script>
+  <script src="match.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,406 @@
+html{color:#000000;background:#000000}body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,code,form,fieldset,legend,input,textarea,p,blockquote,th,td{margin:0;padding:0}table{border-collapse:collapse;border-spacing:0}fieldset,img{border:0}address,caption,cite,code,dfn,em,strong,th,var{font-style:normal;font-weight:normal}ol,ul{list-style:none}caption,th{text-align:left}h1,h3,h3,h4,h5,h6{font-size:100%;font-weight:normal}q:before,q:after{content:''}abbr,acronym{border:0;font-variant:normal}sup{vertical-align:text-top}sub{vertical-align:text-bottom}input,textarea,select{font-family:inherit;font-size:inherit;font-weight:inherit;*font-size:100%}legend{color:#000}
+.wrapper{
+    width: 960px;
+    margin:0 auto;
+    color:#999;
+}
+.mod-panel .hd{
+    padding-top: 10px;
+    line-height: 40px;
+    text-align: center;
+}
+.mod-panel .hd h1{
+    font-size: 30px;
+    font-weight: bold;
+    color: #ffffff;
+}
+.mod-panel canvas{display:block;background: #000;}
+.mod-panel .info{
+    padding: 10px 0;
+    margin-bottom: 5px;
+    line-height: 20px;
+    text-align: center;
+    color: #666;
+}
+.mod-panel .info p{
+    line-height: 20px;
+    font-size: 14px;
+    color: #666;
+}
+.mod-panel .intro{
+    padding: 10px 15px;
+    background: #f8f8f8;
+    border-radius: 5px;
+}
+.mod-panel .intro p{
+    line-height: 22px;
+    text-indent: 2em;
+    font-size: 14px;
+    color: #666;
+}
+
+.mod-button{
+    height: 32px;
+    padding: 15px 0;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.mod-button span,.mod-button a{
+    display: inline-block;
+    height: 28px;
+    vertical-align: middle;
+}
+.mod-button .btn{
+    display: inline-block;
+    height: 26px;
+    padding: 0 12px;
+    line-height: 26px;
+    background-color: #ebf0f4;
+    border: 1px solid #d1d9e0;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    color: #25292e;
+    border-radius: 3px;
+}
+.mod-button .btn:hover{
+    background: #f5f6f7;
+}
+#missionPopup button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-family: 'PressStart2P', sans-serif;
+    font-size: 14px;
+}
+
+#missionPopup button:hover {
+    opacity: 0.8;
+}
+
+#navbar {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+}
+
+#navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-start;
+}
+
+#navbar ul li {
+    margin-right: 20px;
+}
+
+#navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #f0ebeb;
+    width: 80%;
+    max-width: 700px;
+    border-radius: 10px;
+    
+}
+
+.modal-content h2 {
+    text-align: center; /* 标题居中 */
+    margin-bottom: 20px; /* 添加一些底部间距 */
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 40px;
+    font-weight: bold;
+    
+}
+.button-container {
+    display: flex; /* 使用Flexbox布局 */
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+    margin-top: 20px; /* 添加一些顶部间距 */
+}
+
+/* 按钮的基本样式 */
+#know-rules {
+    display: block; /* 确保按钮显示 */
+    padding: 10px 20px; /* 内边距 */
+    background-color: #4CAF50; /* 初始背景颜色 */
+    color: white; /* 初始文字颜色 */
+    border: none; /* 无边框 */
+    border-radius: 5px; /* 圆角边框 */
+    cursor: pointer; /* 鼠标悬停时显示手型 */
+    font-size: 16px; /* 初始文字大小 */
+    transition: background-color 0.3s, font-size 0.3s; /* 平滑过渡效果 */
+}
+.modal-content li strong {
+    font-weight: bold !important;
+}
+/* --- 恢复规则弹窗中列表的项目符号 --- */
+.modal-content ul {
+    list-style-type: disc; /* 'disc' 代表实心小圆点 */
+    padding-left: 20px;    /* 为项目符号留出一些左边距 */
+}
+
+/* ============================================================
+   【新增】规则教学与测试页样式 (Index 12 UI 优化版)
+   ============================================================ */
+
+:root {
+    --bg-color: #0d0d0d;
+    --card-bg: rgba(30, 30, 30, 0.85);
+    --text-main: #e0e0e0;
+    --text-sub: #a0a0a0;
+    --accent-blue: #4facfe;
+    --accent-pink: #ff9a9e;
+    --accent-gold: #FFD700;
+    --border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 滚动条美化 (针对规则页) */
+#rule-overlay ::-webkit-scrollbar { width: 8px; }
+#rule-overlay ::-webkit-scrollbar-track { background: #000; }
+#rule-overlay ::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+
+/* 规则遮罩层 */
+#rule-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    padding: 40px 0;
+    box-sizing: border-box;
+    opacity: 0; /* JS控制显隐 */
+    transition: opacity 0.5s ease;
+    z-index: 900;
+}
+
+/* 内容包装器 */
+#rule-overlay .content-wrapper {
+    width: 700px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: relative;
+}
+
+/* 顶部文案 */
+#rule-overlay .header-text {
+    font-size: 16px;
+    color: var(--text-sub);
+    line-height: 1.8;
+    background: transparent;
+    border-left: 4px solid var(--accent-blue);
+    padding-left: 15px;
+    animation: fadeInDown 0.8s ease;
+}
+#rule-overlay .header-text b { color: #fff; }
+
+/* 通用卡片样式 */
+.rule-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    color: var(--text-main);
+}
+
+/* 公式卡片样式 */
+#rule-formula {
+    text-align: center;
+    background: linear-gradient(145deg, rgba(35,35,35,1) 0%, rgba(20,20,20,1) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.formula-step-label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 5px;
+}
+.formula-content {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+.formula-divider {
+    margin: 15px 0;
+    border-top: 1px dashed rgba(255,255,255,0.15);
+    position: relative;
+}
+.formula-divider::after {
+    content: "▼";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e1e1e;
+    padding: 0 10px;
+    color: #555;
+    font-size: 12px;
+}
+.highlight-base { color: var(--accent-blue); }
+.highlight-bonus { color: var(--accent-pink); }
+.highlight-result { color: var(--accent-gold); font-size: 1.2em; }
+
+/* 描述文字样式 */
+#rule-description {
+    font-size: 17px;
+    line-height: 2;
+    text-align: center;
+}
+
+/* 举例容器样式 */
+#rule-example-container {
+    border-left: 5px solid var(--accent-gold);
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.05) 0%, rgba(0,0,0,0) 100%);
+}
+.example-title {
+    color: var(--accent-gold);
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.example-content {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* 底部按键提示 */
+#rule-footer-hint {
+    margin-top: auto;
+    padding-top: 40px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+}
+.key-hint {
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 0 5px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 12px;
+    vertical-align: middle;
+}
+.key-hint.highlight {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+/* 专用 Quiz 弹窗样式 (避免影响旧的 modal) */
+#quizModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1a1a1a;
+    width: 500px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    border: 1px solid #333;
+    z-index: 1000;
+    color: #fff;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#quizModal h2 {
+    margin-top: 0;
+    color: var(--accent-gold);
+    text-align: center;
+    font-size: 22px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    margin: 12px 0;
+    padding: 15px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.quiz-option:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--accent-blue);
+}
+.quiz-option input {
+    margin-right: 15px;
+    transform: scale(1.3);
+}
+
+.btn-submit {
+    padding: 12px 40px;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.6);
+}
+
+/* 动画关键帧 */
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }

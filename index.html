@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>心理学实验：双人吃豆游戏</title>
+    <link rel="stylesheet" href="login.css"> <!-- 引入CSS文件 -->
+</head>
+
+<body>
+
+    <!-- 步骤一：游戏ID填写 -->
+    <div id="step-game-id">
+        <h1>请填写游戏ID</h1>
+        <form id="gameIdForm">
+            <div class="form-item">
+                <p>游戏ID</p>
+                <input type="text" id="game_id_input" placeholder="由研究者填写" required>
+            </div>
+            <!-- 在“游戏ID”的 form-item 下方添加这个 -->
+            <div class="form-item">
+                <p>起始轮次 (可选)</p>
+                <input type="number" id="start_round_input" placeholder="留空则从第一轮开始" min="1" max="10">
+            </div>
+            <button type="submit">下一步</button>
+        </form>
+    </div>
+
+    <!-- 步骤二：知情同意书 -->
+    <div id="step-consent" style="display: none;">
+        <h1>实验知情同意书</h1>
+        <div class="consent-text">
+            <p><strong>欢迎您参与本次实验！</strong></p>
+            <p>在本次实验中，您将与另一位玩家合作完成一个双人吃豆游戏。在参与实验前，您需要了解以下几点：</p>
+            <ul>
+                <li>您参与本次实验完全出于自愿，您可以拒绝参与或随时退出。</li>
+                <li>您的个人隐私信息将被保密处理，其他信息仅用于数据收集与分析。</li>
+                <li>所有问题的答案没有好坏、对错之分，请按您的真实想法和感受作答。</li>
+
+            </ul>
+            <p>本实验大约花费您20分钟的时间。</p>
+            <p>在实验过程中，若您有任何疑问，请及时联系主试。</p>
+            <p>如果您已完全了解以上内容并同意参与本次实验，请点击下方的“我已了解并同意”按钮继续。</p>
+        </div>
+        <button id="consent-agree-btn" disabled>我已了解并同意</button>
+    </div>
+
+    <!-- 步骤三：玩家信息填写 -->
+    <div id="participant-form" style="display: none;">
+        <h1>请填写您的信息！</h1>
+        <form id="userInfoForm">
+            <div class="form-item">
+                <p>姓名首拼</p>
+                <input type="text" name="name" id="name" placeholder="请输入您的姓名首拼，如：张三同学将输入“ZS”" required>
+            </div>
+            <div class="form-item">
+                <p>性别</p>
+                <label>
+                    <input type="radio" name="gender" value="male" required> 男
+                </label>
+                <label>
+                    <input type="radio" name="gender" value="female"> 女
+                </label>
+                <label>
+                    <input type="radio" name="gender" value="other"> 其他
+                </label>
+            </div>
+            <!-- 【已修改】只保留出生年份的选择框 -->
+            <div class="form-item">
+                <p>出生年份</p>
+                <select name="birth_year" id="birth_year" required>
+                    <option value="">选择年份</option>
+                </select>
+                <!-- <select name="birth_month" id="birth_month" required>
+                    <option value="">选择月份</option>
+                </select> -->
+            </div>
+            <div class="form-item">
+                <p>被试编号（自动生成）</p>
+                <input type="text" name="participant_id" id="participant_id" readonly>
+            </div>
+
+            <input type="hidden" name="game_id" id="game_id">
+
+            <button type="submit">开始游戏</button>
+        </form>
+    </div>
+
+    <script>
+        // --- 辅助函数 ---
+        function generateParticipantId() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            return `P${year}${month}${day}${hours}${minutes}`;
+        }
+
+        // 【已修改】初始化日期选择框的函数，仅填充年份
+        function initializeDateSelects() {
+            const yearSelect = document.getElementById('birth_year');
+            /* 移除月份的选择框变量：
+            const monthSelect = document.getElementById('birth_month'); */
+            const currentYear = new Date().getFullYear();
+
+            // 填充年份
+            for (let year = 1990; year <= 2007; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            }
+
+            /* 移除填充月份的逻辑：
+            for (let month = 1; month <= 12; month++) {
+                const option = document.createElement('option');
+                option.value = String(month).padStart(2, '0');
+                option.textContent = month;
+                monthSelect.appendChild(option);
+            } */
+        }
+
+        // --- 页面加载与流程控制 ---
+        document.addEventListener('DOMContentLoaded', function () {
+            const gameIdStep = document.getElementById('step-game-id');
+            const consentStep = document.getElementById('step-consent');
+            const participantFormStep = document.getElementById('participant-form');
+
+            const gameIdForm = document.getElementById('gameIdForm');
+            const consentButton = document.getElementById('consent-agree-btn');
+            const userInfoForm = document.getElementById('userInfoForm');
+            const finalGameIdInput = document.getElementById('game_id');
+
+            let storedGameId = '';
+
+            // --- 知情同意书滚动和倒计时逻辑 ---
+            const consentText = document.querySelector('#step-consent .consent-text');
+            const originalButtonText = "我已了解并同意";
+
+            let countdownStarted = false; // 防止多次启动
+
+            function startCountdown() {
+                if (countdownStarted) return; // 已启动则跳过
+                countdownStarted = true;
+                let countdown = 3;
+                consentButton.textContent = `${originalButtonText} (${countdown}s)`;
+
+                const timer = setInterval(() => {
+                    countdown--;
+                    if (countdown > 0) {
+                        consentButton.textContent = `${originalButtonText} (${countdown}s)`;
+                    } else {
+                        clearInterval(timer);
+                        consentButton.textContent = originalButtonText;
+                        consentButton.disabled = false; // 启用按钮
+                    }
+                }, 1000);
+            }
+
+            function checkScrollPosition() {
+                if (countdownStarted) return;
+                if (consentText.scrollHeight - consentText.scrollTop - consentText.clientHeight < 1) {
+                    consentText.removeEventListener('scroll', checkScrollPosition);
+                    startCountdown();
+                }
+            }
+
+            consentText.addEventListener('scroll', checkScrollPosition);
+
+            // 当文本本身不足以产生滚动条时，直接启动倒计时
+            function ensureConsentCountdownReady() {
+                // requestAnimationFrame 保证样式更新后再计算高度
+                requestAnimationFrame(() => {
+                    const isScrollable = consentText.scrollHeight > consentText.clientHeight;
+                    if (!isScrollable) {
+                        startCountdown();
+                    } else {
+                        // 若内容可滚动且一开始已在底部，也要触发一次检查
+                        checkScrollPosition();
+                    }
+                });
+            }
+
+            // --- 步骤 1: 处理游戏ID提交 ---
+            gameIdForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const gameIdInput = document.getElementById('game_id_input');
+                if (gameIdInput.value.trim()) {
+                    storedGameId = gameIdInput.value.trim();
+                    gameIdStep.style.display = 'none';
+                    consentStep.style.display = 'block';
+                    ensureConsentCountdownReady();
+                } else {
+                    alert('游戏ID不能为空！');
+                }
+            });
+
+            // --- 步骤 2: 处理同意按钮点击 ---
+            consentButton.addEventListener('click', function () {
+                consentStep.style.display = 'none';
+                participantFormStep.style.display = 'block';
+                finalGameIdInput.value = storedGameId;
+            });
+
+            // --- 步骤 3: 初始化并处理最终信息提交 ---
+            initializeDateSelects();
+            document.getElementById('participant_id').value = generateParticipantId();
+
+            userInfoForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                try {
+                    if (this.checkValidity()) {
+                        const formData = new FormData(this);
+                        const userInfo = {};
+
+                        userInfo.name = formData.get('name');
+                        userInfo.gender = formData.get('gender');
+                        // 【已修改】只保存年份信息，键名改为 birthYear
+                        userInfo.birthYear = formData.get('birth_year');
+                        userInfo.participant_id = formData.get('participant_id');
+                        userInfo.game_id = formData.get('game_id');
+                        userInfo.experimentStartTime = new Date().toISOString();
+
+                        // 【新增】读取并保存起始轮次
+                        const startRoundInput = document.getElementById('start_round_input');
+                        if (startRoundInput && startRoundInput.value) {
+                            const startRoundValue = parseInt(startRoundInput.value, 10);
+                            if (!isNaN(startRoundValue) && startRoundValue > 0) {
+                                userInfo.startRound = startRoundValue;
+                            }
+                        }
+
+                        localStorage.setItem('participantInfo', JSON.stringify(userInfo));
+                        console.log('用户信息已保存到 localStorage:', userInfo);
+
+                        window.location.href = 'match.html';
+
+
+                        window.location.href = 'match.html';
+                    } else {
+                        this.reportValidity();
+                    }
+                } catch (error) {
+                    console.error('提交处理时出错:', error);
+                    alert('提交信息时出现错误，请重试。\n错误: ' + error.message);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
